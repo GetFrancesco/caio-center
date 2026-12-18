@@ -1,6 +1,6 @@
 # caio.center design system
 
-Extracted from `src/styles.css`, `src/motion.js` and the three pages, as of commit `f3bba4c`.
+Extracted from `src/styles.css`, `src/motion.js` and the three pages, as of commit `c81b6ad`.
 
 - `tokens.css`: custom properties, ready to import in another project.
 - `tokens.json`: the same values in Design Tokens (DTCG) format, for Figma or Style Dictionary.
