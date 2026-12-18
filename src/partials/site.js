@@ -56,7 +56,7 @@ export function footer() {
 <div class="col basis-300 stack gap-12">
 <p class="footer-logo">${LOGO}</p>
 <p>Chief AI Officer per la tua impresa</p>
-<p>Un servizio di Indoostry Group SA, Ponte Capriasca (Lugano)</p>
+<p>Un servizio di Indoostry Group SA, Lugano</p>
 <p><a class="nav-link footer-link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
 </div>
 <div class="stack gap-4">
