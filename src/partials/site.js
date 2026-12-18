@@ -20,7 +20,8 @@ const REQUESTS = {
   '/selezione/': 'Valutazione candidati',
 };
 
-const PLACEHOLDERS = {
+/** Messaggio già scritto dove il motivo è noto: si può inviare senza riscriverlo. */
+const MESSAGES = {
   '/': 'Vorrei il test e la valutazione gratuita.',
   '/diventa-caio/': 'Vorrei candidarmi alla rete.',
   '/selezione/': 'Vorrei una valutazione dei candidati.',
@@ -55,7 +56,7 @@ export function footer() {
 <div class="col basis-300 stack gap-12">
 <p class="footer-logo">${LOGO}</p>
 <p>Chief AI Officer per la tua impresa</p>
-<p>Un servizio di Indoostry Group SA, Lugano</p>
+<p>Un servizio di Indoostry Group SA, Ponte Capriasca (Lugano)</p>
 <p><a class="nav-link footer-link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
 </div>
 <div class="stack gap-4">
@@ -73,8 +74,7 @@ ${links}
 /** Modulo contatti Netlify. Su home, diventa-caio e selezione il motivo è già scelto. */
 export function contactForm(current) {
   const preset = REQUESTS[current];
-  const placeholder = PLACEHOLDERS[current] ?? '';
-  const placeholderAttr = placeholder ? ` placeholder="${escapeAttr(placeholder)}"` : '';
+  const message = escapeAttr(MESSAGES[current] ?? '');
   const requestField = preset
     ? `<input type="hidden" name="richiesta" value="${escapeAttr(preset)}">`
     : `<label class="font-display fw-500" for="contatti-richiesta">Motivo</label>
@@ -103,7 +103,7 @@ export function contactForm(current) {
 <input class="input" id="contatti-azienda" name="azienda" type="text" autocomplete="organization">
 ${requestField}
 <label class="font-display fw-500" for="contatti-messaggio">Messaggio</label>
-<textarea class="input" id="contatti-messaggio" name="messaggio" rows="4" required${placeholderAttr}></textarea>
+<textarea class="input" id="contatti-messaggio" name="messaggio" rows="4" required>${message}</textarea>
 <button class="btn btn-navy submit" type="submit">Invia la richiesta</button>
 <p class="fs-14">Oppure scrivi a <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>. <a href="/protezione-dei-dati/">Protezione dei dati</a>.</p>
 </form>`;

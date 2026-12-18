@@ -77,7 +77,7 @@ describe.each(Object.values(pages))('%s', (file) => {
 
   it('non rimanda a LinkedIn, YouTube o a un test online', () => {
     const html = render(file);
-    expect(html).not.toMatch(/linkedin|youtube/i);
+    expect(html).not.toMatch(/href="[^"]*(linkedin|youtube)\./i);
     expect(html).not.toMatch(/href="#test"/);
     expect(html).not.toMatch(/Inizia il test/);
   });

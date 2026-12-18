@@ -667,13 +667,6 @@ address {
   line-height: 1.5;
 }
 
-.cta-action {
-  flex: 0 0 auto;
-  max-width: 100%;
-  display: flex;
-  align-items: center;
-}
-
 /* Fascia "società di selezione" con la linea animata */
 .selection-band {
   position: relative;

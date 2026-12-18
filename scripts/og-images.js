@@ -1,6 +1,7 @@
 // Genera le immagini di condivisione 1200x630 in public/og/ con Chrome headless.
 // Uso: npm run og
 // CHROME: percorso del browser. OG_ONLY=contatti.png,cookie.png per generarne solo alcune.
+// CHROME_NO_SANDBOX=1 solo dove Chrome non parte con la sandbox (container, CI).
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -49,8 +50,7 @@ try {
     execFileSync(CHROME, [
       '--headless=new',
       '--disable-gpu',
-      '--no-sandbox',
-      '--disable-dev-shm-usage',
+      ...(process.env.CHROME_NO_SANDBOX ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
       '--hide-scrollbars',
       '--force-device-scale-factor=1',
       '--window-size=1200,630',

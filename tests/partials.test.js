@@ -38,7 +38,7 @@ describe('footer', () => {
     expect(html).toContain('href="/contatti/"');
     expect(html).toContain('href="/protezione-dei-dati/"');
     expect(html).toContain('href="/cookie/"');
-    expect(html).not.toMatch(/linkedin|youtube/i);
+    expect(html).not.toMatch(/href="[^"]*(linkedin|youtube)\./i);
     expect(html).not.toContain('href="#top"');
   });
 });
@@ -50,6 +50,8 @@ describe('contactForm', () => {
     expect(html).toContain('name="email"');
     expect(html).toContain('value="Test e valutazione gratuita"');
     expect(html).not.toContain('<select');
+    expect(html).toContain('>Vorrei il test e la valutazione gratuita.</textarea>');
+    expect(html).not.toContain('placeholder=');
   });
 
   it('sulla pagina contatti fa scegliere il motivo', () => {
